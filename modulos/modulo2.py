@@ -1,0 +1,186 @@
+from datetime import date
+
+# ─────────────────────────────────────────
+#  MEMORIA LOCAL DE ESTE MÓDULO
+# ─────────────────────────────────────────
+# Para probar tu panel, usamos listas locales independientes
+adoptantes = []
+adopciones = []
+animales = []
+
+# ─────────────────────────────────────────
+#  HERRAMIENTAS AUXILIARES
+# ─────────────────────────────────────────
+def siguiente_id(lista):
+    if not lista:
+        return 1
+    return max(r["id"] for r in lista) + 1
+
+def pedir_entero(mensaje, minimo=None, maximo=None):
+    while True:
+        texto = input(mensaje).strip()
+        if texto.isdigit():
+            valor = int(texto)
+            if minimo is not None and valor < minimo:
+                print(f"  ⚠  Ingresá un número mayor o igual a {minimo}.")
+                continue
+            if maximo is not None and valor > maximo:
+                print(f"  ⚠  Ingresá un número menor o igual a {maximo}.")
+                continue
+            return valor
+        print("  ⚠  Eso no es un número válido. Intentá de nuevo.")
+
+def pedir_email(mensaje):
+    while True:
+        email = input(mensaje).strip()
+        if "@" in email:
+            return email
+        print("  ⚠  El email debe contener '@'. Intentá de nuevo.")
+
+def confirmar(mensaje):
+    resp = input(f"  ⚠  {mensaje} (s/n): ").strip().lower()
+    return resp == "s"
+
+def elegir_opcion(opciones_validas):
+    while True:
+        opcion = input("¿Qué querés hacer? ").strip()
+        if opcion in opciones_validas:
+            return opcion
+        print("  Opción no válida. Probá de nuevo. 🐾")
+
+def separador():
+    print("─" * 51)
+
+def titulo(texto):
+    print()
+    print("═" * 51)
+    print(f"  {texto}")
+    print("═" * 51)
+
+
+# ─────────────────────────────────────────
+#  MÓDULO 2: FAMILIAS ADOPTANTES
+# ─────────────────────────────────────────
+TIPOS_VIVIENDA = ("casa con patio", "departamento", "casa sin patio")
+
+def menu_adoptantes():
+    while True:
+        titulo("👤 FAMILIAS ADOPTANTES")
+        print("  1. Registrar nueva familia")
+        print("  2. Listar familias")
+        print("  3. Buscar familia")
+        print("  4. Actualizar datos de contacto")
+        print("  5. Eliminar familia")
+        print("  9. Volver al menú principal")
+        opcion = elegir_opcion({"1", "2", "3", "4", "5", "9"})
+        if opcion == "1":
+            registrar_adoptante()
+        elif opcion == "2":
+            listar_adoptantes()
+        elif opcion == "3":
+            buscar_adoptante()
+        elif opcion == "4":
+            actualizar_adoptante()
+        elif opcion == "5":
+            eliminar_adoptante()
+        elif opcion == "9":
+            break
+
+def registrar_adoptante():
+    titulo("NUEVA FAMILIA ADOPTANTE")
+    dni = input("DNI: ").strip()
+    if any(a["dni"] == dni for a in adoptantes):
+        print("  ⚠  Ya existe una familia con ese DNI.")
+        return
+    nombre = input("Nombre completo: ").strip()
+    telefono = input("Teléfono: ").strip()
+    email = pedir_email("Email: ")
+    print("Tipo de vivienda: 1) Casa con patio  2) Departamento  3) Casa sin patio")
+    idx = pedir_entero("Elegí (1-3): ", 1, 3)
+    vivienda = TIPOS_VIVIENDA[idx - 1]
+    mascotas = input("¿Tiene otras mascotas? (s/n): ").strip().lower() == "s"
+
+    adoptante = {
+        "id": siguiente_id(adoptantes),
+        "dni": dni,
+        "nombre_completo": nombre,
+        "telefono": telefono,
+        "email": email,
+        "vivienda": vivienda,
+        "tiene_otras_mascotas": mascotas,
+    }
+    adoptantes.append(adoptante)
+    print(f"\n  ✅ {nombre} registrada/o con ID #{adoptante['id']}.")
+
+def _mostrar_adoptante(ad):
+    separador()
+    print(f"  ID #{ad['id']}  |  {ad['nombre_completo']}")
+    print(f"  DNI: {ad['dni']}  |  Tel: {ad['telefono']}  |  Email: {ad['email']}")
+    print(f"  Vivienda: {ad['vivienda']}  |  Otras mascotas: {'Sí' if ad['tiene_otras_mascotas'] else 'No'}")
+
+def listar_adoptantes():
+    titulo("LISTADO DE FAMILIAS")
+    if not adoptantes:
+        print("  No hay familias registradas.")
+        return
+    for ad in adoptantes:
+        _mostrar_adoptante(ad)
+    separador()
+    print(f"  Total: {len(adoptantes)} familia/s.")
+
+def _buscar_adoptante_por_dni_o_nombre():
+    texto = input("Ingresá DNI o nombre: ").strip()
+    if texto.isdigit():
+        resultado = [a for a in adoptantes if a["dni"] == texto]
+    else:
+        resultado = [a for a in adoptantes if texto.lower() in a["nombre_completo"].lower()]
+    return resultado
+
+def buscar_adoptante():
+    titulo("BUSCAR FAMILIA")
+    resultados = _buscar_adoptante_por_dni_o_nombre()
+    if not resultados:
+        print("  No se encontró ninguna familia con ese criterio.")
+        return
+    for ad in resultados:
+        _mostrar_adoptante(ad)
+    separador()
+
+def actualizar_adoptante():
+    titulo("ACTUALIZAR DATOS DE CONTACTO")
+    resultados = _buscar_adoptante_por_dni_o_nombre()
+    if not resultados:
+        print("  No se encontró ninguna familia.")
+        return
+    ad = resultados
+    _mostrar_adoptante(ad)
+    print("\n  (Enter para dejar el valor actual)")
+    telefono = input(f"  Nuevo teléfono [{ad['telefono']}]: ").strip()
+    if telefono:
+        ad["telefono"] = telefono
+    email = input(f"  Nuevo email [{ad['email']}]: ").strip()
+    if email:
+        if "@" not in email:
+            print("  ⚠  Email inválido, no se actualizó.")
+        else:
+            ad["email"] = email
+    print("  ✅ Datos actualizados.")
+
+def eliminar_adoptante():
+    titulo("ELIMINAR FAMILIA")
+    resultados = _buscar_adoptante_por_dni_o_nombre()
+    if not resultados:
+        print("  No se encontró ninguna familia.")
+        return
+    ad = resultados
+    _mostrar_adoptante(ad)
+    if confirmar(f"¿Eliminar a {ad['nombre_completo']}?"):
+        adoptantes.remove(ad)
+        print("  ✅ Familia eliminada.")
+    else:
+        print("  Operación cancelada.")
+
+# Esto te permite probar tu módulo directamente dándole "Play" a este archivo
+if __name__ == "__main__":
+    menu_adoptantes()
+
