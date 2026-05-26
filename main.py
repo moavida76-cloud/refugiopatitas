@@ -3,7 +3,7 @@ from modulos.modulo2 import menu_adoptantes
 def menu_principal():
     while True:
         print("\n" + "═"*51)
-        print("  🐾 REFUGIO PATITAS DEL LITORAL — Sistema v1.0")
+        print("REFUGIO PATITAS DEL LITORAL — Sistema v1.0")
         print("═"*51)
         print("  1. Animales del refugio (Módulo compañero)")
         print("  2. Familias adoptantes (TU MÓDULO)")
