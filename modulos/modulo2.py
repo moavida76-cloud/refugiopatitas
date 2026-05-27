@@ -3,7 +3,7 @@ from datetime import date
 # ─────────────────────────────────────────
 #  MEMORIA LOCAL DE ESTE MÓDULO
 # ─────────────────────────────────────────
-# Para probar tu panel, usamos listas locales independientes
+# Listas locales independientes de prueba
 adoptantes = []
 adopciones = []
 animales = []
@@ -22,23 +22,23 @@ def pedir_entero(mensaje, minimo=None, maximo=None):
         if texto.isdigit():
             valor = int(texto)
             if minimo is not None and valor < minimo:
-                print(f"  ⚠  Ingresá un número mayor o igual a {minimo}.")
+                print(f"    Ingresá un número mayor o igual a {minimo}.")
                 continue
             if maximo is not None and valor > maximo:
-                print(f"  ⚠  Ingresá un número menor o igual a {maximo}.")
+                print(f"    Ingresá un número menor o igual a {maximo}.")
                 continue
             return valor
-        print("  ⚠  Eso no es un número válido. Intentá de nuevo.")
+        print("    Eso no es un número válido. Intentá de nuevo.")
 
 def pedir_email(mensaje):
     while True:
         email = input(mensaje).strip()
         if "@" in email:
             return email
-        print("  ⚠  El email debe contener '@'. Intentá de nuevo.")
+        print("    El email debe contener '@'. Intentá de nuevo.")
 
 def confirmar(mensaje):
-    resp = input(f"  ⚠  {mensaje} (s/n): ").strip().lower()
+    resp = input(f"   {mensaje} (s/n): ").strip().lower()
     return resp == "s"
 
 def elegir_opcion(opciones_validas):
@@ -90,7 +90,7 @@ def registrar_adoptante():
     titulo("NUEVA FAMILIA ADOPTANTE")
     dni = input("DNI: ").strip()
     if any(a["dni"] == dni for a in adoptantes):
-        print("  ⚠  Ya existe una familia con ese DNI.")
+        print("    Ya existe una familia con ese DNI.")
         return
     nombre = input("Nombre completo: ").strip()
     telefono = input("Teléfono: ").strip()
@@ -110,7 +110,7 @@ def registrar_adoptante():
         "tiene_otras_mascotas": mascotas,
     }
     adoptantes.append(adoptante)
-    print(f"\n  ✅ {nombre} registrada/o con ID #{adoptante['id']}.")
+    print(f"\n   {nombre} registrada/o con ID #{adoptante['id']}.")
 
 def _mostrar_adoptante(ad):
     separador()
@@ -161,10 +161,10 @@ def actualizar_adoptante():
     email = input(f"  Nuevo email [{ad['email']}]: ").strip()
     if email:
         if "@" not in email:
-            print("  ⚠  Email inválido, no se actualizó.")
+            print("    Email inválido, no se actualizó.")
         else:
             ad["email"] = email
-    print("  ✅ Datos actualizados.")
+    print("   Datos actualizados.")
 
 def eliminar_adoptante():
     titulo("ELIMINAR FAMILIA")
@@ -176,7 +176,7 @@ def eliminar_adoptante():
     _mostrar_adoptante(ad)
     if confirmar(f"¿Eliminar a {ad['nombre_completo']}?"):
         adoptantes.remove(ad)
-        print("  ✅ Familia eliminada.")
+        print("   Familia eliminada.")
     else:
         print("  Operación cancelada.")
 
