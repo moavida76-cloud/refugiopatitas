@@ -86,7 +86,7 @@ def cargar_animal():
     }
     animales.append(nuevo_animal)
     guardar_datos_json()  # <--- Guarda en animales.json
-    print(f"\n  ✅ {nombre} ingresado con éxito. Ficha ID #{nuevo_animal['id']}.")
+    print(f"\n   {nombre} ingresado con éxito. Ficha ID #{nuevo_animal['id']}.")
 
 def _mostrar_animal(an):
     separador()
