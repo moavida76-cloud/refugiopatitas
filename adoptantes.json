@@ -1,0 +1,11 @@
+[
+    {
+        "id": 1,
+        "dni": "25660398",
+        "nombre_completo": "Mónica Andrea Vidal",
+        "telefono": "2346522424",
+        "email": "moavida76@gmail.com",
+        "vivienda": "casa con patio",
+        "tiene_otras_mascotas": true
+    }
+]

@@ -1,0 +1,10 @@
+[
+    {
+        "id": 1,
+        "id_animal": 1,
+        "id_adoptante": 1,
+        "fecha_adopcion": "2026-06-01",
+        "seguimientos": [],
+        "estado": "activa"
+    }
+]

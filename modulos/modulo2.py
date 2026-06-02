@@ -1,12 +1,26 @@
+import json
+import os
 from datetime import date
 
 # ─────────────────────────────────────────
 #  MEMORIA LOCAL DE ESTE MÓDULO
 # ─────────────────────────────────────────
-# Listas locales independientes de prueba
 adoptantes = []
 adopciones = []
 animales = []
+
+# ─────────────────────────────────────────
+#  MANEJO DE ARCHIVO JSON 
+#  ─────────────────────────────────────────
+def guardar_datos_json():
+    with open("adoptantes.json", "w", encoding="utf-8") as archivo:
+        json.dump(adoptantes, archivo, ensure_ascii=False, indent=4)
+
+def cargar_datos_json():
+    global adoptantes
+    if os.path.exists("adoptantes.json"):
+        with open("adoptantes.json", "r", encoding="utf-8") as archivo:
+            adoptantes = json.load(archivo)
 
 # ─────────────────────────────────────────
 #  HERRAMIENTAS AUXILIARES
@@ -25,7 +39,7 @@ def pedir_entero(mensaje, minimo=None, maximo=None):
                 print(f"    Ingresá un número mayor o igual a {minimo}.")
                 continue
             if maximo is not None and valor > maximo:
-                print(f"    Ingresá un número menor o igual a {maximo}.")
+                print(f"   Ingresá un número menor o igual a {maximo}.")
                 continue
             return valor
         print("    Eso no es un número válido. Intentá de nuevo.")
@@ -38,7 +52,7 @@ def pedir_email(mensaje):
         print("    El email debe contener '@'. Intentá de nuevo.")
 
 def confirmar(mensaje):
-    resp = input(f"   {mensaje} (s/n): ").strip().lower()
+    resp = input(f"    {mensaje} (s/n): ").strip().lower()
     return resp == "s"
 
 def elegir_opcion(opciones_validas):
@@ -59,32 +73,9 @@ def titulo(texto):
 
 
 # ─────────────────────────────────────────
-#  MÓDULO 2: FAMILIAS ADOPTANTES
+#  MÓDULO 2:  FAMILIAS ADOPTANTES
 # ─────────────────────────────────────────
 TIPOS_VIVIENDA = ("casa con patio", "departamento", "casa sin patio")
-
-def menu_adoptantes():
-    while True:
-        titulo("👤 FAMILIAS ADOPTANTES")
-        print("  1. Registrar nueva familia")
-        print("  2. Listar familias")
-        print("  3. Buscar familia")
-        print("  4. Actualizar datos de contacto")
-        print("  5. Eliminar familia")
-        print("  9. Volver al menú principal")
-        opcion = elegir_opcion({"1", "2", "3", "4", "5", "9"})
-        if opcion == "1":
-            registrar_adoptante()
-        elif opcion == "2":
-            listar_adoptantes()
-        elif opcion == "3":
-            buscar_adoptante()
-        elif opcion == "4":
-            actualizar_adoptante()
-        elif opcion == "5":
-            eliminar_adoptante()
-        elif opcion == "9":
-            break
 
 def registrar_adoptante():
     titulo("NUEVA FAMILIA ADOPTANTE")
@@ -110,6 +101,7 @@ def registrar_adoptante():
         "tiene_otras_mascotas": mascotas,
     }
     adoptantes.append(adoptante)
+    guardar_datos_json()  # <--- Guarda automáticamente en el JSON
     print(f"\n   {nombre} registrada/o con ID #{adoptante['id']}.")
 
 def _mostrar_adoptante(ad):
@@ -152,7 +144,7 @@ def actualizar_adoptante():
     if not resultados:
         print("  No se encontró ninguna familia.")
         return
-    ad = resultados
+    ad = resultados[0]
     _mostrar_adoptante(ad)
     print("\n  (Enter para dejar el valor actual)")
     telefono = input(f"  Nuevo teléfono [{ad['telefono']}]: ").strip()
@@ -164,6 +156,7 @@ def actualizar_adoptante():
             print("    Email inválido, no se actualizó.")
         else:
             ad["email"] = email
+    guardar_datos_json()  # <--- Guarda los cambios en el JSON
     print("   Datos actualizados.")
 
 def eliminar_adoptante():
@@ -172,15 +165,42 @@ def eliminar_adoptante():
     if not resultados:
         print("  No se encontró ninguna familia.")
         return
-    ad = resultados
+    ad = resultados[0]
     _mostrar_adoptante(ad)
     if confirmar(f"¿Eliminar a {ad['nombre_completo']}?"):
         adoptantes.remove(ad)
+        guardar_datos_json()  # <--- Guarda la eliminación en el JSON
         print("   Familia eliminada.")
     else:
         print("  Operación cancelada.")
 
-# Esto te permite probar tu módulo directamente dándole "Play" a este archivo
+
+# ─────────────────────────────────────────
+#  EL MENÚ 
+# ─────────────────────────────────────────
+def menu_adoptantes():
+    cargar_datos_json()  # <--- Carga el archivo apenas inicia el menú
+    while True:
+        titulo(" FAMILIAS ADOPTANTES")
+        print("  1. Registrar nueva familia")
+        print("  2. Listar familias")
+        print("  3. Buscar familia")
+        print("  4. Actualizar datos de contacto")
+        print("  5. Eliminar familia")
+        print("  9. Volver al menú principal")
+        opcion = elegir_opcion({"1", "2", "3", "4", "5", "9"})
+        if opcion == "1":
+            registrar_adoptante()
+        elif opcion == "2":
+            listar_adoptantes()
+        elif opcion == "3":
+            buscar_adoptante()
+        elif opcion == "4":
+            actualizar_adoptante()
+        elif opcion == "5":
+            eliminar_adoptante()
+        elif opcion == "9":
+            break
+
 if __name__ == "__main__":
     menu_adoptantes()
-

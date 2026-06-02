@@ -1,12 +1,163 @@
-from main import titulo, elegir_opcion, pedir_entero, pedir_fecha, siguiente_id, confirmar, animales, atenciones, separador
+import json
+import os
 
-ESTADOS_ANIMAL = ("en_refugio", "en_adopcion", "adoptado")
-ESPECIES = ("perro", "gato", "otro")
+# ─────────────────────────────────────────
+#  MEMORIA LOCAL DE ANIMALES
+# ─────────────────────────────────────────
+animales = []
 
+# ─────────────────────────────────────────
+#  MANEJO DE ARCHIVO JSON (PERSISTENCIA)
+# ─────────────────────────────────────────
+def guardar_datos_json():
+    with open("animales.json", "w", encoding="utf-8") as archivo:
+        json.dump(animales, archivo, ensure_ascii=False, indent=4)
 
-def menu_animales():
+def cargar_datos_json():
+    global animales
+    if os.path.exists("animales.json"):
+        with open("animales.json", "r", encoding="utf-8") as archivo:
+            animales = json.load(archivo)
+    else:
+        # Lista inicial de prueba si el archivo no existe todavía
+        animales = [
+            {"id": 1, "nombre": "Firulais", "especie": "perro", "estado": "en_refugio"},
+            {"id": 2, "nombre": "Michi", "especie": "gato", "estado": "en_refugio"}
+        ]
+        guardar_datos_json()
+
+# ─────────────────────────────────────────
+#  HERRAMIENTAS AUXILIARES
+# ─────────────────────────────────────────
+def siguiente_id(lista):
+    if not lista:
+        return 1
+    return max(r["id"] for r in lista) + 1
+
+def pedir_entero(mensaje, minimo=None, maximo=None):
     while True:
-        titulo("ANIMALES DEL REFUGIO")
+        texto = input(mensaje).strip()
+        if texto.isdigit():
+            valor = int(texto)
+            if minimo is not None and valor < minimo:
+                print(f"  ⚠  Ingresá un número mayor o igual a {minimo}.")
+                continue
+            if maximo is not None and valor > maximo:
+                print(f"  ⚠  Ingresá un número menor o igual a {maximo}.")
+                continue
+            return valor
+        print("  ⚠  Eso no es un número válido. Intentá de nuevo.")
+
+def elegir_opcion(opciones_validas):
+    while True:
+        opcion = input("¿Qué querés hacer? ").strip()
+        if opcion in opciones_validas:
+            return opcion
+        print("  Opción no válida. Probá de nuevo. 🐾")
+
+def separador():
+    print("─" * 51)
+
+def titulo(texto):
+    print()
+    print("═" * 51)
+    print(f"  {texto}")
+    print("═" * 51)
+
+
+# ─────────────────────────────────────────
+#  MÓDULO 1: ACCIONES DE ANIMALES DEL REFUGIO
+# ─────────────────────────────────────────
+ESPECIES = ("perro", "gato", "otro")
+ESTADOS_ANIMAL = ("en_refugio", "en_adopcion", "adoptado")
+
+def cargar_animal():
+    titulo("CARGAR UN ANIMAL NUEVO")
+    nombre = input("Nombre del animal: ").strip()
+    print("Especie: 1) Perro  2) Gato  3) Otro")
+    idx_esp = pedir_entero("Elegí (1-3): ", 1, 3)
+    especie = ESPECIES[idx_esp - 1]
+    
+    nuevo_animal = {
+        "id": siguiente_id(animales),
+        "nombre": nombre,
+        "especie": especie,
+        "estado": "en_refugio"
+    }
+    animales.append(nuevo_animal)
+    guardar_datos_json()  # <--- Guarda en animales.json
+    print(f"\n  ✅ {nombre} ingresado con éxito. Ficha ID #{nuevo_animal['id']}.")
+
+def _mostrar_animal(an):
+    separador()
+    print(f"  Ficha ID #{an['id']}  |  Nombre: {an['nombre']}")
+    print(f"  Especie: {an['especie'].capitalize()}  |  Estado: {an['estado'].replace('_', ' ').capitalize()}")
+
+def listar_animales():
+    titulo("VER LISTADO DE ANIMALES")
+    if not animales:
+        print("  No hay animales registrados en el sistema.")
+        return
+    for an in animales:
+        _mostrar_animal(an)
+    separador()
+    print(f"  Total: {len(animales)} animal/es.")
+
+def buscar_animal():
+    titulo("BUSCAR ANIMAL")
+    texto = input("Ingresá el nombre del animal a buscar: ").strip().lower()
+    resultados = [an for an in animales if texto in an["nombre"].lower()]
+    
+    if not resultados:
+        print("  No se encontró ningún animal con ese nombre.")
+        return
+    for an in resultados:
+        _mostrar_animal(an)
+    separador()
+
+def cambiar_estado_animal():
+    titulo("CAMBIAR EL ESTADO DE UN ANIMAL")
+    id_an = pedir_entero("Ingresá el ID de la ficha del animal: ")
+    animal = next((an for an in animales if an["id"] == id_an), None)
+    
+    if not animal:
+        print("   No existe ningún animal con ese ID.")
+        return
+        
+    _mostrar_animal(animal)
+    print("\nNuevos estados: 1) En refugio  2) En adopción  3) Adoptado")
+    idx_est = pedir_entero("Elegí el nuevo estado (1-3): ", 1, 3)
+    animal["estado"] = ESTADOS_ANIMAL[idx_est - 1]
+    
+    guardar_datos_json()  # <--- Guarda el cambio de estado en el JSON
+    print(f"   Estado de {animal['nombre']} actualizado a '{animal['estado']}'.")
+
+def dar_de_baja_animal():
+    titulo("DAR DE BAJA UN ANIMAL")
+    id_an = pedir_entero("Ingresá el ID de la ficha a eliminar: ")
+    animal = next((an for an in animales if an["id"] == id_an), None)
+    
+    if not animal:
+        print("  ⚠  No existe ningún animal con ese ID.")
+        return
+        
+    _mostrar_animal(animal)
+    resp = input(f"    ¿Confirmás que querés borrar la ficha de {animal['nombre']}? (s/n): ").strip().lower()
+    if resp == "s":
+        animales.remove(animal)
+        guardar_datos_json()  # <--- Guarda la eliminación en el JSON
+        print("   Ficha eliminada correctamente.")
+    else:
+        print("  Operación cancelada.")
+
+
+# ─────────────────────────────────────────
+#  EL MENÚ DEL MÓDULO 1
+# ─────────────────────────────────────────
+def menu_animales():
+    cargar_datos_json()  # <--- Carga animales.json al iniciar
+    while True:
+        titulo(" ANIMALES DEL REFUGIO")
         print("  1. Cargar un animal nuevo")
         print("  2. Ver listado de animales")
         print("  3. Buscar un animal")
@@ -23,117 +174,9 @@ def menu_animales():
         elif opcion == "4":
             cambiar_estado_animal()
         elif opcion == "5":
-            dar_baja_animal()
+            dar_de_baja_animal()
         elif opcion == "9":
             break
 
-
-def cargar_animal():
-    titulo("NUEVO ANIMAL")
-    nombre = input("Nombre: ").strip()
-
-    print("Especie: 1) perro  2) gato  3) otro")
-    idx = pedir_entero("Elegí (1-3): ", 1, 3)
-    especie = ESPECIES[idx - 1]
-
-    edad = pedir_entero("Edad aproximada (años): ", 0)
-    fecha_ingreso = pedir_fecha("Fecha de ingreso")
-    historia = input("Historia de cómo llegó: ").strip()
-
-    animal = {
-        "id": siguiente_id(animales),
-        "nombre": nombre,
-        "especie": especie,
-        "edad_aproximada": edad,
-        "fecha_ingreso": fecha_ingreso,
-        "estado": "en_refugio",
-        "historia": historia,
-    }
-    animales.append(animal)
-    print(f"\n  {nombre} fue dado de alta con ficha #{animal['id']}.")
-
-
-def _mostrar_animal(a):
-    separador()
-    print(f"  Ficha #{a['id']}  |  {a['nombre'].upper()}  ({a['especie']})")
-    print(f"  Edad: {a['edad_aproximada']} años  |  Estado: {a['estado']}")
-    print(f"  Ingreso: {a['fecha_ingreso'].strftime('%d/%m/%Y')}")
-    print(f"  Historia: {a['historia']}")
-
-
-def listar_animales():
-    titulo("LISTADO DE ANIMALES")
-    print("  Filtrar por: 1) Todos  2) En refugio  3) En adopción  4) Adoptados")
-    opcion = elegir_opcion({"1", "2", "3", "4"})
-    filtros = {
-        "1": None,
-        "2": "en_refugio",
-        "3": "en_adopcion",
-        "4": "adoptado",
-    }
-    estado_filtro = filtros[opcion]
-    lista = [a for a in animales if estado_filtro is None or a["estado"] == estado_filtro]
-
-    if not lista:
-        print("  No hay animales que coincidan.")
-        return
-    for a in lista:
-        _mostrar_animal(a)
-    separador()
-    print(f"  Total: {len(lista)} animal/es.")
-
-
-def _buscar_por_nombre_o_id():
-    texto = input("Ingresá nombre o número de ficha: ").strip()
-    if texto.isdigit():
-        resultado = [a for a in animales if a["id"] == int(texto)]
-    else:
-        resultado = [a for a in animales if texto.lower() in a["nombre"].lower()]
-    return resultado
-
-
-def buscar_animal():
-    titulo("BUSCAR ANIMAL")
-    resultados = _buscar_por_nombre_o_id()
-    if not resultados:
-        print("  No se encontró ningún animal con ese criterio.")
-        return
-    for a in resultados:
-        _mostrar_animal(a)
-        # Mostrar historial veterinario si tiene
-        historial = [v for v in atenciones if v["id_animal"] == a["id"]]
-        if historial:
-            print(f"  --- Historial veterinario ({len(historial)} registro/s) ---")
-            for v in historial:
-                print(f"    [{v['fecha'].strftime('%d/%m/%Y')}] {v['tipo'].upper()} — {v['observaciones']}")
-    separador()
-
-
-def cambiar_estado_animal():
-    titulo("CAMBIAR ESTADO DE ANIMAL")
-    resultados = _buscar_por_nombre_o_id()
-    if not resultados:
-        print("  No se encontró ningún animal.")
-        return
-    animal = resultados[0]
-    _mostrar_animal(animal)
-    print("\n  Nuevo estado:")
-    print("  1) en_refugio  2) en_adopcion  3) adoptado")
-    idx = pedir_entero("Elegí (1-3): ", 1, 3)
-    animal["estado"] = ESTADOS_ANIMAL[idx - 1]
-    print(f"Estado actualizado a '{animal['estado']}'.")
-
-
-def dar_baja_animal():
-    titulo("DAR DE BAJA ANIMAL")
-    resultados = _buscar_por_nombre_o_id()
-    if not resultados:
-        print("  No se encontró ningún animal.")
-        return
-    animal = resultados[0]
-    _mostrar_animal(animal)
-    if confirmar(f"¿Dar de baja a {animal['nombre']}? Esta acción no se puede deshacer."):
-        animales.remove(animal)
-        print(f"   {animal['nombre']} fue dado de baja.")
-    else:
-        print("  Operación cancelada.")  
+if __name__ == "__main__":
+    menu_animales()
