@@ -3,22 +3,20 @@ import os
 from datetime import datetime, date
 
 # ─────────────────────────────────────────
-#  MEMORIA LOCAL (LISTAS COMPARTIDAS)
+#  MEMORIA LOCAL
 # ─────────────────────────────────────────
 adopciones = []
 adoptantes = []
 animales = []
 
 # ─────────────────────────────────────────
-#  MANEJO DE ARCHIVOS JSON (PERSISTENCIA)
+#  MANEJO DE ARCHIVOS JSON
 # ─────────────────────────────────────────
 def guardar_datos_json():
-    # Creamos una lista copia para convertir las fechas a texto antes de guardar
     adopciones_temp = []
     for op in adopciones:
         copia = op.copy()
         if isinstance(copia["fecha_adopcion"], (date, datetime)):
-            # Convertimos la fecha a formato "AAAA-MM-DD"
             copia["fecha_adopcion"] = copia["fecha_adopcion"].strftime("%Y-%m-%d")
         adopciones_temp.append(copia)
         
@@ -27,31 +25,25 @@ def guardar_datos_json():
 
 def cargar_datos_json():
     global adopciones, adoptantes, animales
-    
-    # 1. Cargar Adopciones (y convertir los textos de vuelta a fechas reales)
     if os.path.exists("adopciones.json"):
         with open("adopciones.json", "r", encoding="utf-8") as archivo:
             datos_cargados = json.load(archivo)
             adopciones = []
             for op in datos_cargados:
-                # Reconvertimos el texto "AAAA-MM-DD" a un objeto date real
                 op["fecha_adopcion"] = datetime.strptime(op["fecha_adopcion"], "%Y-%m-%d").date()
                 adopciones.append(op)
                 
-    # 2. Auxiliar: Cargar familias (por si usás este módulo suelto para probar)
     if os.path.exists("adoptantes.json"):
         with open("adoptantes.json", "r", encoding="utf-8") as archivo:
             adoptantes = json.load(archivo)
             
-    # 3. Auxiliar: Cargar animales (simulación básica para pruebas)
     if os.path.exists("animales.json"):
         with open("animales.json", "r", encoding="utf-8") as archivo:
             animales = json.load(archivo)
     else:
-        # Si no existe el archivo de animales de tus compañeros, creamos unos de prueba
         animales = [
-            {"id": 1, "nombre": "Firulais", "estado": "en_refugio"},
-            {"id": 2, "nombre": "Michi", "estado": "en_refugio"}
+            {"id": 1, "nombre": "Firulais", "especie": "perro", "estado": "en_refugio"},
+            {"id": 2, "nombre": "Michi", "especie": "gato", "estado": "en_refugio"}
         ]
 
 # ─────────────────────────────────────────
@@ -60,7 +52,11 @@ def cargar_datos_json():
 def siguiente_id(lista):
     if not lista:
         return 1
-    return max(r["id"] for r in lista) + 1
+    max_id = 0
+    for r in lista:
+        if r["id"] > max_id:
+            max_id = r["id"]
+    return max_id + 1
 
 def pedir_entero(mensaje, minimo=None, maximo=None):
     while True:
@@ -68,13 +64,13 @@ def pedir_entero(mensaje, minimo=None, maximo=None):
         if texto.isdigit():
             valor = int(texto)
             if minimo is not None and valor < minimo:
-                print(f"    Ingresá un número mayor o igual a {minimo}.")
+                print(f"  [!] Ingresá un número mayor o igual a {minimo}.")
                 continue
             if maximo is not None and valor > maximo:
-                print(f"    Ingresá un número menor o igual a {maximo}.")
+                print(f"  [!] Ingresá un número menor o igual a {maximo}.")
                 continue
             return valor
-        print("    Eso no es un número válido. Intentá de nuevo.")
+        print("  [!] Eso no es un número válido. Intentá de nuevo.")
 
 def pedir_fecha(mensaje):
     while True:
@@ -85,10 +81,10 @@ def pedir_fecha(mensaje):
         try:
             return datetime.strptime(fecha_str, "%d/%m/%Y").date()
         except ValueError:
-            print("    Formato incorrecto. Usá DD/MM/AAAA (ejemplo: 29/05/2026).")
+            print("  [!] Formato incorrecto. Usá DD/MM/AAAA.")
 
 def confirmar(mensaje):
-    resp = input(f"    {mensaje} (s/n): ").strip().lower()
+    resp = input(f"  [?] {mensaje} (s/n): ").strip().lower()
     return resp == "s"
 
 def elegir_opcion(opciones_validas):
@@ -96,7 +92,7 @@ def elegir_opcion(opciones_validas):
         opcion = input("¿Qué querés hacer? ").strip()
         if opcion in opciones_validas:
             return opcion
-        print("  Opción no válida. Probá de nuevo. ")
+        print("  [!] Opción no válida. Probá de nuevo.")
 
 def separador():
     print("─" * 51)
@@ -107,22 +103,35 @@ def titulo(texto):
     print(f"  {texto}")
     print("═" * 51)
 
-
 # ─────────────────────────────────────────
 #  MÓDULO 3: ACCIONES DE ADOPCIONES
 # ─────────────────────────────────────────
 def registrar_adopcion():
     titulo("NUEVA ADOPCIÓN")
     id_animal = pedir_entero("Número de ficha del animal: ")
-    animal = next((a for a in animales if a["id"] == id_animal), None)
+    
+    # Búsqueda tradicional con FOR
+    animal = None
+    for a in animales:
+        if a["id"] == id_animal:
+            animal = a
+            break
+            
     if not animal:
-        print("    No existe un animal con ese número de ficha.")
+        print("  [!] No existe un animal con ese número de ficha.")
         return
 
     dni = input("DNI de la familia adoptante: ").strip()
-    adoptante = next((a for a in adoptantes if a["dni"] == dni), None)
+    
+    # Búsqueda tradicional con FOR
+    adoptante = None
+    for a in adoptantes:
+        if a["dni"] == dni:
+            adoptante = a
+            break
+            
     if not adoptante:
-        print("    No existe una familia con ese DNI.")
+        print("  [!] No existe una familia con ese DNI.")
         return
 
     fecha = pedir_fecha("Fecha de adopción")
@@ -138,15 +147,26 @@ def registrar_adopcion():
     adopciones.append(adopcion)
     animal["estado"] = "adoptado"
     
-    guardar_datos_json()  # <--- GUARDADO AUTOMÁTICO
-    print(f"\n   Adopción registrada (ID #{adopcion['id']}).")
-    print(f"   {animal['nombre']} ahora figura como 'adoptado' automáticamente.")
-
+    guardar_datos_json()
+    print(f"\n  [OK] Adopción registrada (ID #{adopcion['id']}).")
+    print(f"  [Info] {animal['nombre']} ahora figura como 'adoptado' automáticamente.")
 
 def _mostrar_adopcion(op):
     separador()
-    animal = next((a for a in animales if a["id"] == op["id_animal"]), None)
-    adoptante = next((a for a in adoptantes if a["id"] == op["id_adoptante"]), None)
+    
+    # Búsquedas tradicionales con FOR
+    animal = None
+    for a in animales:
+        if a["id"] == op["id_animal"]:
+            animal = a
+            break
+            
+    adoptante = None
+    for a in adoptantes:
+        if a["id"] == op["id_adoptante"]:
+            adoptante = a
+            break
+            
     nombre_animal = animal["nombre"] if animal else f"Animal #{op['id_animal']}"
     nombre_ad = adoptante["nombre_completo"] if adoptante else f"Adoptante #{op['id_adoptante']}"
     
@@ -158,7 +178,6 @@ def _mostrar_adopcion(op):
         for i, nota in enumerate(op["seguimientos"], 1):
             print(f"    {i}. {nota}")
 
-
 def listar_adopciones():
     titulo("TODAS LAS ADOPCIONES")
     if not adopciones:
@@ -169,21 +188,32 @@ def listar_adopciones():
     separador()
     print(f"  Total: {len(adopciones)} adopción/es.")
 
-
 def buscar_adopcion():
     titulo("BUSCAR ADOPCIÓN")
     print("  Buscar por: 1) Número de ficha del animal  2) DNI de la familia")
     opcion = elegir_opcion({"1", "2"})
+    
+    resultados = []
     if opcion == "1":
         id_animal = pedir_entero("Número de ficha: ")
-        resultados = [op for op in adopciones if op["id_animal"] == id_animal]
+        for op in adopciones:
+            if op["id_animal"] == id_animal:
+                resultados.append(op)
     else:
         dni = input("DNI: ").strip()
-        adoptante = next((a for a in adoptantes if a["dni"] == dni), None)
+        adoptante = None
+        for a in adoptantes:
+            if a["dni"] == dni:
+                adoptante = a
+                break
+                
         if not adoptante:
-            print("    No existe una familia con ese DNI.")
+            print("  [!] No existe una familia con ese DNI.")
             return
-        resultados = [op for op in adopciones if op["id_adoptante"] == adoptante["id"]]
+            
+        for op in adopciones:
+            if op["id_adoptante"] == adoptante["id"]:
+                resultados.append(op)
 
     if not resultados:
         print("  No se encontraron adopciones.")
@@ -192,49 +222,62 @@ def buscar_adopcion():
         _mostrar_adopcion(op)
     separador()
 
-
 def agregar_seguimiento():
     titulo("AGREGAR NOTA DE SEGUIMIENTO")
     id_adopcion = pedir_entero("ID de la adopción: ")
-    adopcion = next((op for op in adopciones if op["id"] == id_adopcion), None)
+    
+    adopcion = None
+    for op in adopciones:
+        if op["id"] == id_adopcion:
+            adopcion = op
+            break
+            
     if not adopcion:
-        print("    No existe una adopción con ese ID.")
+        print("  [!] No existe una adopción con ese ID.")
         return
+        
     nota = input("Nota de seguimiento: ").strip()
     adopcion["seguimientos"].append(nota)
-    
-    guardar_datos_json()  # <--- GUARDADO AUTOMÁTICO
-    print("   Nota agregada.")
-
+    guardar_datos_json()
+    print("  [OK] Nota agregada.")
 
 def revertir_adopcion():
     titulo("REVERTIR ADOPCIÓN")
     id_adopcion = pedir_entero("ID de la adopción: ")
-    adopcion = next((op for op in adopciones if op["id"] == id_adopcion), None)
+    
+    adopcion = None
+    for op in adopciones:
+        if op["id"] == id_adopcion:
+            adopcion = op
+            break
+            
     if not adopcion:
-        print("    No existe una adopción con ese ID.")
+        print("  [!] No existe una adopción con ese ID.")
         return
+        
     _mostrar_adopcion(adopcion)
     if confirmar("¿Marcar esta adopción como revertida?"):
         adopcion["estado"] = "revertida"
-        animal = next((a for a in animales if a["id"] == adopcion["id_animal"]), None)
+        
+        animal = None
+        for a in animales:
+            if a["id"] == adopcion["id_animal"]:
+                animal = a
+                break
+                
         if animal:
             animal["estado"] = "en_refugio"
-            print(f"   {animal['nombre']} volvió al refugio y su estado fue actualizado.")
+            print(f"  [Info] {animal['nombre']} volvió al refugio y su estado fue actualizado.")
         
-        guardar_datos_json()  # <--- GUARDADO AUTOMÁTICO
-        print("   Adopción revertida.")
+        guardar_datos_json()
+        print("  [OK] Adopción revertida.")
     else:
         print("  Operación cancelada.")
 
-
-# ─────────────────────────────────────────
-#  EL MENÚ INTERACTIVO
-# ─────────────────────────────────────────
 def menu_adopciones():
-    cargar_datos_json()  # <--- CARGA LOS ARCHIVOS 
+    cargar_datos_json()
     while True:
-        titulo("📋 ADOPCIONES")
+        titulo("ADOPCIONES")
         print("  1. Registrar nueva adopción")
         print("  2. Ver todas las adopciones")
         print("  3. Buscar adopción")
@@ -256,5 +299,5 @@ def menu_adopciones():
             break
 
 if __name__ == "__main__":
-    menu_adoptantes = menu_adopciones  # Evita errores cruzados
+    menu_adoptantes = menu_adopciones
     menu_adopciones()

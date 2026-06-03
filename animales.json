@@ -10,11 +10,14 @@
         "nombre": "Michi",
         "especie": "gato",
         "estado": "en_refugio"
+<<<<<<< HEAD
     },
     {
         "id": 3,
         "nombre": "Mona",
         "especie": "perro",
         "estado": "en_refugio"
+=======
+>>>>>>> 2161243a4039078d921eb6266f09ff4ef056e821
     }
 ]

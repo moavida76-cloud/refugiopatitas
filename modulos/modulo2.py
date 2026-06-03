@@ -10,8 +10,8 @@ adopciones = []
 animales = []
 
 # ─────────────────────────────────────────
-#  MANEJO DE ARCHIVO JSON 
-#  ─────────────────────────────────────────
+#  MANEJO DE ARCHIVO JSON (PERSISTENCIA)
+# ─────────────────────────────────────────
 def guardar_datos_json():
     with open("adoptantes.json", "w", encoding="utf-8") as archivo:
         json.dump(adoptantes, archivo, ensure_ascii=False, indent=4)
@@ -28,7 +28,11 @@ def cargar_datos_json():
 def siguiente_id(lista):
     if not lista:
         return 1
-    return max(r["id"] for r in lista) + 1
+    max_id = 0
+    for r in lista:
+        if r["id"] > max_id:
+            max_id = r["id"]
+    return max_id + 1
 
 def pedir_entero(mensaje, minimo=None, maximo=None):
     while True:
@@ -36,23 +40,23 @@ def pedir_entero(mensaje, minimo=None, maximo=None):
         if texto.isdigit():
             valor = int(texto)
             if minimo is not None and valor < minimo:
-                print(f"    Ingresá un número mayor o igual a {minimo}.")
+                print(f"  [!] Ingresá un número mayor o igual a {minimo}.")
                 continue
             if maximo is not None and valor > maximo:
-                print(f"   Ingresá un número menor o igual a {maximo}.")
+                print(f"  [!] Ingresá un número menor o igual a {maximo}.")
                 continue
             return valor
-        print("    Eso no es un número válido. Intentá de nuevo.")
+        print("  [!] Eso no es un número válido. Intentá de nuevo.")
 
 def pedir_email(mensaje):
     while True:
         email = input(mensaje).strip()
         if "@" in email:
             return email
-        print("    El email debe contener '@'. Intentá de nuevo.")
+        print("  [!] El email debe contener '@'. Intentá de nuevo.")
 
 def confirmar(mensaje):
-    resp = input(f"    {mensaje} (s/n): ").strip().lower()
+    resp = input(f"  [?] {mensaje} (s/n): ").strip().lower()
     return resp == "s"
 
 def elegir_opcion(opciones_validas):
@@ -60,7 +64,7 @@ def elegir_opcion(opciones_validas):
         opcion = input("¿Qué querés hacer? ").strip()
         if opcion in opciones_validas:
             return opcion
-        print("  Opción no válida. Probá de nuevo. 🐾")
+        print("  [!] Opción no válida. Probá de nuevo.")
 
 def separador():
     print("─" * 51)
@@ -71,18 +75,26 @@ def titulo(texto):
     print(f"  {texto}")
     print("═" * 51)
 
-
 # ─────────────────────────────────────────
-#  MÓDULO 2:  FAMILIAS ADOPTANTES
+#  MÓDULO 2: ACCIONES DE FAMILIAS ADOPTANTES
 # ─────────────────────────────────────────
 TIPOS_VIVIENDA = ("casa con patio", "departamento", "casa sin patio")
 
 def registrar_adoptante():
     titulo("NUEVA FAMILIA ADOPTANTE")
     dni = input("DNI: ").strip()
-    if any(a["dni"] == dni for a in adoptantes):
-        print("    Ya existe una familia con ese DNI.")
+    
+    # Búsqueda tradicional con FOR
+    dni_existe = False
+    for a in adoptantes:
+        if a["dni"] == dni:
+            dni_existe = True
+            break
+            
+    if dni_existe:
+        print("  [!] Ya existe una familia con ese DNI.")
         return
+        
     nombre = input("Nombre completo: ").strip()
     telefono = input("Teléfono: ").strip()
     email = pedir_email("Email: ")
@@ -101,8 +113,8 @@ def registrar_adoptante():
         "tiene_otras_mascotas": mascotas,
     }
     adoptantes.append(adoptante)
-    guardar_datos_json()  # <--- Guarda automáticamente en el JSON
-    print(f"\n   {nombre} registrada/o con ID #{adoptante['id']}.")
+    guardar_datos_json()
+    print(f"\n  [OK] {nombre} registrada/o con ID #{adoptante['id']}.")
 
 def _mostrar_adoptante(ad):
     separador()
@@ -122,11 +134,16 @@ def listar_adoptantes():
 
 def _buscar_adoptante_por_dni_o_nombre():
     texto = input("Ingresá DNI o nombre: ").strip()
-    if texto.isdigit():
-        resultado = [a for a in adoptantes if a["dni"] == texto]
-    else:
-        resultado = [a for a in adoptantes if texto.lower() in a["nombre_completo"].lower()]
-    return resultado
+    resultados = []
+    # Búsqueda tradicional con FOR
+    for a in adoptantes:
+        if texto.isdigit():
+            if a["dni"] == texto:
+                resultados.append(a)
+        else:
+            if texto.lower() in a["nombre_completo"].lower():
+                resultados.append(a)
+    return resultados
 
 def buscar_adoptante():
     titulo("BUSCAR FAMILIA")
@@ -153,11 +170,11 @@ def actualizar_adoptante():
     email = input(f"  Nuevo email [{ad['email']}]: ").strip()
     if email:
         if "@" not in email:
-            print("    Email inválido, no se actualizó.")
+            print("  [!] Email inválido, no se actualizó.")
         else:
             ad["email"] = email
-    guardar_datos_json()  # <--- Guarda los cambios en el JSON
-    print("   Datos actualizados.")
+    guardar_datos_json()
+    print("  [OK] Datos actualizados.")
 
 def eliminar_adoptante():
     titulo("ELIMINAR FAMILIA")
@@ -169,19 +186,18 @@ def eliminar_adoptante():
     _mostrar_adoptante(ad)
     if confirmar(f"¿Eliminar a {ad['nombre_completo']}?"):
         adoptantes.remove(ad)
-        guardar_datos_json()  # <--- Guarda la eliminación en el JSON
-        print("   Familia eliminada.")
+        guardar_datos_json()
+        print("  [OK] Familia eliminada.")
     else:
         print("  Operación cancelada.")
 
-
 # ─────────────────────────────────────────
-#  EL MENÚ 
+#  EL MENÚ INTERACTIVO
 # ─────────────────────────────────────────
 def menu_adoptantes():
-    cargar_datos_json()  # <--- Carga el archivo apenas inicia el menú
+    cargar_datos_json()
     while True:
-        titulo(" FAMILIAS ADOPTANTES")
+        titulo("FAMILIAS ADOPTANTES")
         print("  1. Registrar nueva familia")
         print("  2. Listar familias")
         print("  3. Buscar familia")
