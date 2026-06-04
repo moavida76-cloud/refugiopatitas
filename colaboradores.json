@@ -1,0 +1,12 @@
+[
+    {
+        "id": 1,
+        "nombre_completo": "Clara Paino",
+        "telefono": "2346505630",
+        "tipo_aporte": "ambos",
+        "tarea_o_recurso": "dinero y ayuda",
+        "ultimo_aporte": "2026-05-04",
+        "total_aportes": 3000,
+        "rescates": []
+    }
+]
