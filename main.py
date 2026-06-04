@@ -1,35 +1,64 @@
-from modulos.modulo1 import menu_animales
-from modulos.modulo2 import menu_adoptantes
-from modulos.modulo3 import menu_adopciones
+import os
 
+# ─────────────────────────────────────────
+#  IMPORTACIÓN DE MÓDULOS (CONEXIONES)
+# ─────────────────────────────────────────
+from modulos import modulo1
+from modulos import modulo2
+from modulos import modulo3
+from modulos import modulo4
+from modulos import modulo5
+
+# ─────────────────────────────────────────
+#  HERRAMIENTAS AUXILIARES DEL MENÚ
+# ─────────────────────────────────────────
+def elegir_opcion(opciones_validas):
+    while True:
+        opcion = input("¿Qué querés hacer? ").strip()
+        if opcion in opciones_validas:
+            return opcion
+        print("  [!] Opción no válida. Probá de nuevo.")
+
+def titulo(texto):
+    print()
+    print("═" * 51)
+    print(f"  {texto}")
+    print("═" * 51)
+
+# ─────────────────────────────────────────
+#  CONTROLADOR PRINCIPAL (ORQUESTADOR)
+# ─────────────────────────────────────────
 def menu_principal():
     while True:
-        print("\n" + "═"*51)
-        print("   REFUGIO PATITAS DEL LITORAL — Sistema Integral v2.0")
-        print("═"*51)
-        print("  1. Animales del refugio (Módulo 1)")
-        print("  2. Familias adoptantes (MI MÓDULO)")
-        print("  3. Adopciones (MI MÓDULO)")
-        print("  4. Atención veterinaria (Módulo compañero)")
-        print("  5. Voluntarios y donantes (Módulo compañero)")
-        print("  0. Salir")
-        print("═"*51)
+        titulo("SISTEMA CENTRAL DEL REFUGIO")
+        print("  1. Gestión de Animales (Módulo 1)")
+        print("  2. Gestión de Familias Adoptantes (Módulo 2)")
+        print("  3. Gestión de Adopciones (Módulo 3)")
+        print("  4. Atención veterinaria (Módulo 4)")
+        print("  5. Voluntarios y donantes (Módulo 5)")
+        print("  9. Salir del sistema")
         
-        opcion = input("¿Qué querés hacer? ").strip()
+        opcion = elegir_opcion({"1", "2", "3", "4", "5", "9"})
         
         if opcion == "1":
-            menu_animales()
+            modulo1.menu_animales()
+            
         elif opcion == "2":
-            menu_adoptantes()  # <--- Entra a tu módulo de familias
+            modulo2.menu_adoptantes()
+            
         elif opcion == "3":
-            menu_adopciones()  # <--- Entra a tu módulo de adopciones
-        elif opcion in ("4", "5"):
-            print("\n  [!] Este módulo lo está haciendo un compañero.")
-        elif opcion == "0":
-            print("\n  ¡Hasta pronto! Seguí cuidando a los patitas. 🐶🐱\n")
+            modulo3.menu_adopciones()
+            
+        elif opcion == "4":
+            modulo4.menu_modulo4()
+            
+        elif opcion == "5":
+            modulo5.menu_modulo5()
+            
+        elif opcion == "9":
+            print("\n  [OK] Cierre de sesión exitoso. ¡Hasta luego!")
             break
-        else:
-            print("  Opción no válida. Probá de nuevo. 🐾")
 
 if __name__ == "__main__":
     menu_principal()
+            
