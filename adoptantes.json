@@ -7,5 +7,14 @@
         "email": "moavida76@gmail.com",
         "vivienda": "casa con patio",
         "tiene_otras_mascotas": true
+    },
+    {
+        "id": 2,
+        "dni": "13024567",
+        "nombre_completo": "Susana Perez",
+        "telefono": "2346543444",
+        "email": "susana@gmail.com",
+        "vivienda": "departamento",
+        "tiene_otras_mascotas": false
     }
 ]

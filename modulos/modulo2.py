@@ -1,3 +1,7 @@
+from rich.console import Console
+from rich.table import Table
+
+console = Console()
 import json
 import os
 from datetime import date
@@ -84,7 +88,6 @@ def registrar_adoptante():
     titulo("NUEVA FAMILIA ADOPTANTE")
     dni = input("DNI: ").strip()
     
-    # Búsqueda tradicional con FOR
     dni_existe = False
     for a in adoptantes:
         if a["dni"] == dni:
@@ -124,13 +127,32 @@ def _mostrar_adoptante(ad):
 
 def listar_adoptantes():
     titulo("LISTADO DE FAMILIAS")
+    
+    # 1. Si la lista está vacía, aviso en amarillo
     if not adoptantes:
-        print("  No hay familias registradas.")
+        console.print("[bold yellow]⚠ No hay familias registradas en el sistema.[/bold yellow]")
         return
+    
+    # 2. Crea la tabla 
+    tabla = Table(title="📋 REGISTRO DE FAMILIAS ADOPTANTES", title_style="bold cyan")
+    
+    # 3Define las columnas
+    tabla.add_column("ID", justify="center", style="yellow", no_wrap=True)
+    tabla.add_column("Nombre Completo", style="bold white")
+    tabla.add_column("DNI", justify="center", style="magenta")
+    tabla.add_column("Teléfono de Contacto", style="green")
+    
     for ad in adoptantes:
-        _mostrar_adoptante(ad)
-    separador()
-    print(f"  Total: {len(adoptantes)} familia/s.")
+        tabla.add_row(
+            str(ad["id"]),
+            str(ad["nombre_completo"]),
+            str(ad["dni"]),
+            str(ad["telefono"])
+        )
+        
+    # 5. Imprime la tabla
+    console.print(tabla)
+    console.print(f"\n Total: [cyan]{len(adoptantes)}[/cyan] familia/s.\n")
 
 def _buscar_adoptante_por_dni_o_nombre():
     texto = input("Ingresá DNI o nombre: ").strip()
@@ -197,7 +219,10 @@ def eliminar_adoptante():
 def menu_adoptantes():
     cargar_datos_json()
     while True:
-        titulo("FAMILIAS ADOPTANTES")
+        console.print("\n[bold violet]=================================================[/bold violet]")
+        console.print("[bold white on violet]          🐾 GESTIÓN DE FAMILIAS ADOPTANTES 🐾         [/bold white on violet]")
+        console.print("[bold violet]=================================================[/bold violet]")
+        
         print("  1. Registrar nueva familia")
         print("  2. Listar familias")
         print("  3. Buscar familia")
