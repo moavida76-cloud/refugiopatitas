@@ -2,7 +2,6 @@ import json
 import os
 from datetime import datetime, date
 
-# ─────────────────────────────────────────
 #  MEMORIA LOCAL
 # ─────────────────────────────────────────
 adopciones = []
@@ -10,7 +9,7 @@ adoptantes = []
 animales = []
 
 # ─────────────────────────────────────────
-#  MANEJO DE ARCHIVOS JSON
+#   JSON
 # ─────────────────────────────────────────
 def guardar_datos_json():
     adopciones_temp = []
@@ -103,14 +102,13 @@ def titulo(texto):
     print(f"  {texto}")
     print("═" * 51)
 
-# ─────────────────────────────────────────
+
 #  MÓDULO 3: ACCIONES DE ADOPCIONES
-# ─────────────────────────────────────────
+
 def registrar_adopcion():
     titulo("NUEVA ADOPCIÓN")
     id_animal = pedir_entero("Número de ficha del animal: ")
     
-    # Búsqueda tradicional con FOR
     animal = None
     for a in animales:
         if a["id"] == id_animal:
@@ -123,7 +121,6 @@ def registrar_adopcion():
 
     dni = input("DNI de la familia adoptante: ").strip()
     
-    # Búsqueda tradicional con FOR
     adoptante = None
     for a in adoptantes:
         if a["dni"] == dni:
@@ -154,7 +151,6 @@ def registrar_adopcion():
 def _mostrar_adopcion(op):
     separador()
     
-    # Búsquedas tradicionales con FOR
     animal = None
     for a in animales:
         if a["id"] == op["id_animal"]:

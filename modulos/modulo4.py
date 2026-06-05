@@ -9,7 +9,7 @@ atenciones = []
 animales = []
 
 # ─────────────────────────────────────────
-# MANEJO DE ARCHIVOS JSON
+#  JSON
 # ─────────────────────────────────────────
 def guardar_datos_json():
     datos_guardar = []
@@ -128,9 +128,8 @@ def titulo(texto):
 def separador():
     print("─" * 51)
 
-
 # ─────────────────────────────────────────
-# TUPLA REQUERIDA POR CONSIGNA
+# TUPLA 
 # ─────────────────────────────────────────
 TIPOS_ATENCION = (
     "vacuna",
@@ -213,9 +212,6 @@ def registrar_atencion():
     print("Atención registrada correctamente.")
 
 
-# ─────────────────────────────────────────
-# MOSTRAR
-# ─────────────────────────────────────────
 def mostrar_atencion(at):
 
     nombre_animal = "Desconocido"
@@ -243,10 +239,6 @@ def mostrar_atencion(at):
             f"{at['proxima_atencion'].strftime('%d/%m/%Y')}"
         )
 
-
-# ─────────────────────────────────────────
-# LISTAR
-# ─────────────────────────────────────────
 def listar_atenciones():
 
     titulo("ATENCIONES REGISTRADAS")
@@ -259,9 +251,6 @@ def listar_atenciones():
         mostrar_atencion(at)
 
 
-# ─────────────────────────────────────────
-# BUSCAR POR ANIMAL
-# ─────────────────────────────────────────
 def buscar_por_animal():
 
     titulo("HISTORIAL DE UN ANIMAL")
@@ -284,9 +273,6 @@ def buscar_por_animal():
         mostrar_atencion(at)
 
 
-# ─────────────────────────────────────────
-# BUSCAR POR TIPO
-# ─────────────────────────────────────────
 def buscar_por_tipo():
 
     titulo("BUSCAR POR TIPO")

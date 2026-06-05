@@ -9,7 +9,7 @@ colaboradores = []
 animales = []
 
 # ─────────────────────────────────────────
-# MANEJO DE JSON
+# JSON
 # ─────────────────────────────────────────
 def guardar_datos_json():
 
@@ -136,7 +136,7 @@ def separador():
 
 
 # ─────────────────────────────────────────
-# TUPLA REQUERIDA POR CONSIGNA
+# TUPLA 
 # ─────────────────────────────────────────
 TIPOS_APORTE = (
     "voluntariado",
@@ -144,9 +144,6 @@ TIPOS_APORTE = (
     "ambos"
 )
 
-# ─────────────────────────────────────────
-# ALTA
-# ─────────────────────────────────────────
 def registrar_colaborador():
 
     titulo("NUEVO COLABORADOR")
@@ -223,9 +220,6 @@ def registrar_colaborador():
     print("Colaborador registrado correctamente.")
 
 
-# ─────────────────────────────────────────
-# MOSTRAR
-# ─────────────────────────────────────────
 def mostrar_colaborador(col):
 
     separador()
@@ -260,9 +254,6 @@ def mostrar_colaborador(col):
             print(f" - {nombre}")
 
 
-# ─────────────────────────────────────────
-# LISTAR
-# ─────────────────────────────────────────
 def listar_colaboradores():
 
     titulo("LISTADO DE COLABORADORES")
@@ -274,10 +265,6 @@ def listar_colaboradores():
     for col in colaboradores:
         mostrar_colaborador(col)
 
-
-# ─────────────────────────────────────────
-# FILTRAR POR TIPO
-# ─────────────────────────────────────────
 def filtrar_por_tipo():
 
     titulo("FILTRAR POR TIPO")
@@ -301,9 +288,6 @@ def filtrar_por_tipo():
         mostrar_colaborador(col)
 
 
-# ─────────────────────────────────────────
-# BUSCAR
-# ─────────────────────────────────────────
 def buscar_colaborador():
 
     titulo("BUSCAR COLABORADOR")
@@ -331,10 +315,6 @@ def buscar_colaborador():
     for col in encontrados:
         mostrar_colaborador(col)
 
-
-# ─────────────────────────────────────────
-# ACTUALIZAR FECHA APORTE
-# ─────────────────────────────────────────
 def actualizar_aporte():
 
     titulo("ACTUALIZAR APORTE")
@@ -365,10 +345,6 @@ def actualizar_aporte():
 
     print("Aporte actualizado.")
 
-
-# ─────────────────────────────────────────
-# ELIMINAR
-# ─────────────────────────────────────────
 def eliminar_colaborador():
 
     titulo("ELIMINAR COLABORADOR")

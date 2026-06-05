@@ -10,7 +10,7 @@ adopciones = []
 animales = []
 
 # ─────────────────────────────────────────
-#  MANEJO DE ARCHIVO JSON (PERSISTENCIA)
+#   JSON 
 # ─────────────────────────────────────────
 def guardar_datos_json():
     with open("adoptantes.json", "w", encoding="utf-8") as archivo:
@@ -135,7 +135,7 @@ def listar_adoptantes():
 def _buscar_adoptante_por_dni_o_nombre():
     texto = input("Ingresá DNI o nombre: ").strip()
     resultados = []
-    # Búsqueda tradicional con FOR
+
     for a in adoptantes:
         if texto.isdigit():
             if a["dni"] == texto:
@@ -192,7 +192,7 @@ def eliminar_adoptante():
         print("  Operación cancelada.")
 
 # ─────────────────────────────────────────
-#  EL MENÚ INTERACTIVO
+#  MENÚ 
 # ─────────────────────────────────────────
 def menu_adoptantes():
     cargar_datos_json()

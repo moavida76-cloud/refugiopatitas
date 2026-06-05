@@ -8,7 +8,7 @@ import os
 animales = []
 
 # ─────────────────────────────────────────
-#  MANEJO DE ARCHIVO JSON (PERSISTENCIA)
+#   JSON 
 # ─────────────────────────────────────────
 def guardar_datos_json():
     with open("animales.json", "w", encoding="utf-8") as archivo:
@@ -20,7 +20,7 @@ def cargar_datos_json():
         with open("animales.json", "r", encoding="utf-8") as archivo:
             animales = json.load(archivo)
     else:
-        # Lista inicial de prueba si el archivo no existe todavía
+    
         animales = [
             {"id": 1, "nombre": "Firulais", "especie": "perro", "estado": "en_refugio"},
             {"id": 2, "nombre": "Michi", "especie": "gato", "estado": "en_refugio"}
@@ -156,7 +156,7 @@ def dar_de_baja_animal():
 #  EL MENÚ DEL MÓDULO 1
 # ─────────────────────────────────────────
 def menu_animales():
-    cargar_datos_json()  # <--- Carga animales.json al iniciar
+    cargar_datos_json() 
     while True:
         titulo(" ANIMALES DEL REFUGIO")
         print("  1. Cargar un animal nuevo")
