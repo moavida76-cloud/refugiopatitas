@@ -16,5 +16,14 @@
         "email": "susana@gmail.com",
         "vivienda": "departamento",
         "tiene_otras_mascotas": false
+    },
+    {
+        "id": 3,
+        "dni": "46824447",
+        "nombre_completo": "Alejandro Ruiz",
+        "telefono": "2346654057",
+        "email": "aleruiz@gmail.com",
+        "vivienda": "casa sin patio",
+        "tiene_otras_mascotas": false
     }
 ]
