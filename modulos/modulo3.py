@@ -11,7 +11,7 @@ animales = []
 # ─────────────────────────────────────────
 #   JSON
 # ─────────────────────────────────────────
-def guardar_datos_json():
+def cargar_datos_json():
     adopciones_temp = []
     for op in adopciones:
         copia = op.copy()
@@ -124,7 +124,7 @@ def registrar_adopcion():
     adopciones.append(adopcion)
     animal["estado"] = "adoptado"
     
-    guardar_datos_json()
+    cargar_datos_json()
     print(f"\n  [OK] Adopción registrada (ID #{adopcion['id']}).")
     print(f"  [Info] {animal['nombre']} ahora figura como 'adoptado' automáticamente.")
 
@@ -214,7 +214,7 @@ def agregar_seguimiento():
         
     nota = input("Nota de seguimiento: ").strip()
     adopcion["seguimientos"].append(nota)
-    guardar_datos_json()
+    cargar_datos_json()
     print("  [OK] Nota agregada.")
 
 def revertir_adopcion():
@@ -245,13 +245,13 @@ def revertir_adopcion():
             animal["estado"] = "en_refugio"
             print(f"  [Info] {animal['nombre']} volvió al refugio y su estado fue actualizado.")
         
-        guardar_datos_json()
+        cargar_datos_json()
         print("  [OK] Adopción revertida.")
     else:
         print("  Operación cancelada.")
 
 def menu_adopciones():
-    guardar_datos_json()
+    cargar_datos_json()
     while True:
         titulo("ADOPCIONES")
         print("  1. Registrar nueva adopción")
