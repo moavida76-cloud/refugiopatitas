@@ -3,13 +3,13 @@
         "id": 1,
         "nombre": "Firulais",
         "especie": "perro",
-        "estado": "en_refugio"
+        "estado": "adoptado"
     },
     {
         "id": 2,
         "nombre": "Michi",
         "especie": "gato",
-        "estado": "en_refugio"
+        "estado": "adoptado"
     },
     {
         "id": 3,
