@@ -22,29 +22,9 @@ def guardar_datos_json():
     with open("adopciones.json", "w", encoding="utf-8") as archivo:
         json.dump(adopciones_temp, archivo, ensure_ascii=False, indent=4)
 
-def cargar_datos_json():
-    global adopciones, adoptantes, animales
-    if os.path.exists("adopciones.json"):
-        with open("adopciones.json", "r", encoding="utf-8") as archivo:
-            datos_cargados = json.load(archivo)
-            adopciones = []
-            for op in datos_cargados:
-                op["fecha_adopcion"] = datetime.strptime(op["fecha_adopcion"], "%Y-%m-%d").date()
-                adopciones.append(op)
-                
-    if os.path.exists("adoptantes.json"):
-        with open("adoptantes.json", "r", encoding="utf-8") as archivo:
-            adoptantes = json.load(archivo)
-            
-    if os.path.exists("animales.json"):
-        with open("animales.json", "r", encoding="utf-8") as archivo:
-            animales = json.load(archivo)
-    else:
-        animales = [
-            {"id": 1, "nombre": "Firulais", "especie": "perro", "estado": "en_refugio"},
-            {"id": 2, "nombre": "Michi", "especie": "gato", "estado": "en_refugio"}
-        ]
-
+   
+    with open("animales.json", "w", encoding="utf-8") as archivo:
+        json.dump(animales, archivo, ensure_ascii=False, indent=4)
 # ─────────────────────────────────────────
 #  HERRAMIENTAS AUXILIARES
 # ─────────────────────────────────────────
@@ -271,7 +251,7 @@ def revertir_adopcion():
         print("  Operación cancelada.")
 
 def menu_adopciones():
-    cargar_datos_json()
+    guardar_datos_json()
     while True:
         titulo("ADOPCIONES")
         print("  1. Registrar nueva adopción")

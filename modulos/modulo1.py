@@ -146,7 +146,7 @@ def dar_de_baja_animal():
     resp = input(f"    ¿Confirmás que querés borrar la ficha de {animal['nombre']}? (s/n): ").strip().lower()
     if resp == "s":
         animales.remove(animal)
-        guardar_datos_json()  # Guarda la eliminación en el JSON
+        guardar_datos_json()  
         print("   Ficha eliminada correctamente.")
     else:
         print("  Operación cancelada.")

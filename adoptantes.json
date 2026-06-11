@@ -43,5 +43,14 @@
         "email": "claripaino09@gmail.com",
         "vivienda": "casa con patio",
         "tiene_otras_mascotas": true
+    },
+    {
+        "id": 6,
+        "dni": "13023376",
+        "nombre_completo": "Carlos Ale",
+        "telefono": "2346505867",
+        "email": "carlitoale@gmail.com",
+        "vivienda": "departamento",
+        "tiene_otras_mascotas": false
     }
 ]
