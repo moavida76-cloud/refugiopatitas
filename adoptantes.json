@@ -25,5 +25,23 @@
         "email": "aleruiz@gmail.com",
         "vivienda": "casa sin patio",
         "tiene_otras_mascotas": false
+    },
+    {
+        "id": 4,
+        "dni": "25660397",
+        "nombre_completo": "Laura Paino",
+        "telefono": "2346654057",
+        "email": "laupaino@gmail.com",
+        "vivienda": "casa con patio",
+        "tiene_otras_mascotas": false
+    },
+    {
+        "id": 5,
+        "dni": "46824446",
+        "nombre_completo": "Clara Paino",
+        "telefono": "2346505630",
+        "email": "claripaino09@gmail.com",
+        "vivienda": "casa con patio",
+        "tiene_otras_mascotas": true
     }
 ]
