@@ -86,7 +86,7 @@ def cargar_animal():
         "estado": "en_refugio"
     }
     animales.append(nuevo_animal)
-    guardar_datos_json()  # <--- Guarda en animales.json
+    guardar_datos_json()  # Guarda en animales.json
     print(f"\n   {nombre} ingresado con éxito. Ficha ID #{nuevo_animal['id']}.")
 
 def _mostrar_animal(an):
@@ -130,7 +130,7 @@ def cambiar_estado_animal():
     idx_est = pedir_entero("Elegí el nuevo estado (1-3): ", 1, 3)
     animal["estado"] = ESTADOS_ANIMAL[idx_est - 1]
     
-    guardar_datos_json()  # <--- Guarda el cambio de estado en el JSON
+    guardar_datos_json()  # Guarda el cambio de estado en el JSON
     print(f"   Estado de {animal['nombre']} actualizado a '{animal['estado']}'.")
 
 def dar_de_baja_animal():
@@ -146,7 +146,7 @@ def dar_de_baja_animal():
     resp = input(f"    ¿Confirmás que querés borrar la ficha de {animal['nombre']}? (s/n): ").strip().lower()
     if resp == "s":
         animales.remove(animal)
-        guardar_datos_json()  # <--- Guarda la eliminación en el JSON
+        guardar_datos_json()  # Guarda la eliminación en el JSON
         print("   Ficha eliminada correctamente.")
     else:
         print("  Operación cancelada.")
