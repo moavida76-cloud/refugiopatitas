@@ -11,7 +11,7 @@ animales = []
 # ─────────────────────────────────────────
 #   JSON
 # ─────────────────────────────────────────
-def guardar_datos_json():
+def cargar_datos_json():
     adopciones_temp = []
     for op in adopciones:
         copia = op.copy()
@@ -27,29 +27,9 @@ def guardar_datos_json():
     with open("animales.json", "w", encoding="utf-8") as archivo_animales:
         json.dump(animales, archivo_animales, ensure_ascii=False, indent=4)
 
-def cargar_datos_json():
-    global adopciones, adoptantes, animales
-    if os.path.exists("adopciones.json"):
-        with open("adopciones.json", "r", encoding="utf-8") as archivo:
-            datos_cargados = json.load(archivo)
-            adopciones = []
-            for op in datos_cargados:
-                op["fecha_adopcion"] = datetime.strptime(op["fecha_adopcion"], "%Y-%m-%d").date()
-                adopciones.append(op)
-                
-    if os.path.exists("adoptantes.json"):
-        with open("adoptantes.json", "r", encoding="utf-8") as archivo:
-            adoptantes = json.load(archivo)
-            
-    if os.path.exists("animales.json"):
-        with open("animales.json", "r", encoding="utf-8") as archivo:
-            animales = json.load(archivo)
-    else:
-        animales = [
-            {"id": 1, "nombre": "Firulais", "especie": "perro", "estado": "en_refugio"},
-            {"id": 2, "nombre": "Michi", "especie": "gato", "estado": "en_refugio"}
-        ]
-
+   
+    with open("animales.json", "w", encoding="utf-8") as archivo:
+        json.dump(animales, archivo, ensure_ascii=False, indent=4)
 # ─────────────────────────────────────────
 #  HERRAMIENTAS AUXILIARES
 # ─────────────────────────────────────────
@@ -149,7 +129,7 @@ def registrar_adopcion():
     adopciones.append(adopcion)
     animal["estado"] = "adoptado"
     
-    guardar_datos_json()
+    cargar_datos_json()
     print(f"\n  [OK] Adopción registrada (ID #{adopcion['id']}).")
     print(f"  [Info] {animal['nombre']} ahora figura como 'adoptado' automáticamente.")
 
@@ -239,7 +219,7 @@ def agregar_seguimiento():
         
     nota = input("Nota de seguimiento: ").strip()
     adopcion["seguimientos"].append(nota)
-    guardar_datos_json()
+    cargar_datos_json()
     print("  [OK] Nota agregada.")
 
 def revertir_adopcion():
@@ -270,7 +250,7 @@ def revertir_adopcion():
             animal["estado"] = "en_refugio"
             print(f"  [Info] {animal['nombre']} volvió al refugio y su estado fue actualizado.")
         
-        guardar_datos_json()
+        cargar_datos_json()
         print("  [OK] Adopción revertida.")
     else:
         print("  Operación cancelada.")

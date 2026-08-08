@@ -30,5 +30,21 @@
         "fecha_adopcion": "2026-06-26",
         "seguimientos": [],
         "estado": "activa"
+    },
+    {
+        "id": 2,
+        "id_animal": 2,
+        "id_adoptante": 5,
+        "fecha_adopcion": "2026-06-11",
+        "seguimientos": [],
+        "estado": "activa"
+    },
+    {
+        "id": 3,
+        "id_animal": 4,
+        "id_adoptante": 6,
+        "fecha_adopcion": "2026-06-11",
+        "seguimientos": [],
+        "estado": "activa"
     }
 ]

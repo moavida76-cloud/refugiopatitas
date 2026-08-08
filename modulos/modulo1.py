@@ -66,6 +66,24 @@ def pedir_entero(mensaje):
 # ─────────────────────────────────────────
 
 def cargar_animal():
+<<<<<<< HEAD
+=======
+    titulo("CARGAR UN ANIMAL NUEVO")
+    nombre = input("Nombre del animal: ").strip()
+    print("Especie: 1) Perro  2) Gato  3) Otro")
+    idx_esp = pedir_entero("Elegí (1-3): ", 1, 3)
+    especie = ESPECIES[idx_esp - 1]
+    
+    nuevo_animal = {
+        "id": siguiente_id(animales),
+        "nombre": nombre,
+        "especie": especie,
+        "estado": "en_refugio"
+    }
+    animales.append(nuevo_animal)
+    guardar_datos_json()  # Guarda en animales.json
+    print(f"\n   {nombre} ingresado con éxito. Ficha ID #{nuevo_animal['id']}.")
+>>>>>>> 6f937d06b980b943b3855777e63262de8dacda91
 
     cargar_datos_json()
 
@@ -112,7 +130,26 @@ def listar_animales():
 
 def buscar_animal():
 
+<<<<<<< HEAD
     cargar_datos_json()
+=======
+def cambiar_estado_animal():
+    titulo("CAMBIAR EL ESTADO DE UN ANIMAL")
+    id_an = pedir_entero("Ingresá el ID de la ficha del animal: ")
+    animal = next((an for an in animales if an["id"] == id_an), None)
+    
+    if not animal:
+        print("   No existe ningún animal con ese ID.")
+        return
+        
+    _mostrar_animal(animal)
+    print("\nNuevos estados: 1) En refugio  2) En adopción  3) Adoptado")
+    idx_est = pedir_entero("Elegí el nuevo estado (1-3): ", 1, 3)
+    animal["estado"] = ESTADOS_ANIMAL[idx_est - 1]
+    
+    guardar_datos_json()  # Guarda el cambio de estado en el JSON
+    print(f"   Estado de {animal['nombre']} actualizado a '{animal['estado']}'.")
+>>>>>>> 6f937d06b980b943b3855777e63262de8dacda91
 
     criterio = input("Ingrese nombre o ID: ").strip()
 
@@ -129,6 +166,7 @@ def buscar_animal():
     if len(encontrados) == 0:
         print("No se encontraron coincidencias.")
         return
+<<<<<<< HEAD
 
     for animal in encontrados:
         print("-" * 40)
@@ -189,6 +227,17 @@ def eliminar_animal():
             return
 
     print("No existe un animal con ese ID.")
+=======
+        
+    _mostrar_animal(animal)
+    resp = input(f"    ¿Confirmás que querés borrar la ficha de {animal['nombre']}? (s/n): ").strip().lower()
+    if resp == "s":
+        animales.remove(animal)
+        guardar_datos_json()  
+        print("   Ficha eliminada correctamente.")
+    else:
+        print("  Operación cancelada.")
+>>>>>>> 6f937d06b980b943b3855777e63262de8dacda91
 
 
 # ─────────────────────────────────────────

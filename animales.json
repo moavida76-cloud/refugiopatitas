@@ -3,6 +3,7 @@
         "id": 1,
         "nombre": "Mona",
         "especie": "perro",
+<<<<<<< HEAD
         "edad_aproximada": 4,
         "fecha_ingreso": "2026-06-11",
         "estado": "adoptado",
@@ -16,11 +17,21 @@
         "fecha_ingreso": "2026-06-11",
         "estado": "adoptado",
         "historia": "nacio en el refugio"
+=======
+        "estado": "adoptado"
+    },
+    {
+        "id": 2,
+        "nombre": "Michi",
+        "especie": "gato",
+        "estado": "adoptado"
+>>>>>>> 6f937d06b980b943b3855777e63262de8dacda91
     },
     {
         "id": 3,
         "nombre": "Cala",
         "especie": "perro",
+<<<<<<< HEAD
         "edad_aproximada": 4,
         "fecha_ingreso": "2026-06-11",
         "estado": "adoptado",
@@ -34,5 +45,14 @@
         "fecha_ingreso": "2026-06-11",
         "estado": "en_refugio",
         "historia": "la dejo una señora en el refugio"
+=======
+        "estado": "en_refugio"
+    },
+    {
+        "id": 4,
+        "nombre": "Mimu",
+        "especie": "gato",
+        "estado": "adoptado"
+>>>>>>> 6f937d06b980b943b3855777e63262de8dacda91
     }
 ]
