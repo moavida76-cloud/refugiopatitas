@@ -2,17 +2,9 @@
     {
         "id": 1,
         "id_animal": 2,
-        "fecha": "2026-06-04",
-        "tipo": "desparasitacion",
-        "observaciones": "En buen estado",
-        "proxima_atencion": null
-    },
-    {
-        "id": 2,
-        "id_animal": 1,
-        "fecha": "2026-06-09",
-        "tipo": "control",
-        "observaciones": "en buen estado",
+        "fecha": "2026-06-11",
+        "tipo": "vacuna",
+        "observaciones": "todo bien",
         "proxima_atencion": null
     }
 ]

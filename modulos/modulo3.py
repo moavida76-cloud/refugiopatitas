@@ -19,8 +19,13 @@ def guardar_datos_json():
             copia["fecha_adopcion"] = copia["fecha_adopcion"].strftime("%Y-%m-%d")
         adopciones_temp.append(copia)
         
+    # Guarda el archivo de adopciones
     with open("adopciones.json", "w", encoding="utf-8") as archivo:
         json.dump(adopciones_temp, archivo, ensure_ascii=False, indent=4)
+        
+    # Guardado automático
+    with open("animales.json", "w", encoding="utf-8") as archivo_animales:
+        json.dump(animales, archivo_animales, ensure_ascii=False, indent=4)
 
 def cargar_datos_json():
     global adopciones, adoptantes, animales
@@ -295,5 +300,5 @@ def menu_adopciones():
             break
 
 if __name__ == "__main__":
-    menu_adoptantes = menu_adopciones
     menu_adopciones()
+ 

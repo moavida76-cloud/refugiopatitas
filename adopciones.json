@@ -1,9 +1,33 @@
 [
     {
         "id": 1,
-        "id_animal": 1,
+        "id_animal": 2,
         "id_adoptante": 1,
-        "fecha_adopcion": "2026-06-01",
+        "fecha_adopcion": "2026-06-11",
+        "seguimientos": [],
+        "estado": "revertida"
+    },
+    {
+        "id": 2,
+        "id_animal": 1,
+        "id_adoptante": 2,
+        "fecha_adopcion": "2026-06-11",
+        "seguimientos": [],
+        "estado": "activa"
+    },
+    {
+        "id": 3,
+        "id_animal": 2,
+        "id_adoptante": 1,
+        "fecha_adopcion": "2026-06-11",
+        "seguimientos": [],
+        "estado": "activa"
+    },
+    {
+        "id": 4,
+        "id_animal": 3,
+        "id_adoptante": 2,
+        "fecha_adopcion": "2026-06-26",
         "seguimientos": [],
         "estado": "activa"
     }

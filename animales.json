@@ -1,20 +1,38 @@
 [
     {
         "id": 1,
-        "nombre": "Firulais",
+        "nombre": "Mona",
         "especie": "perro",
-        "estado": "en_refugio"
+        "edad_aproximada": 4,
+        "fecha_ingreso": "2026-06-11",
+        "estado": "adoptado",
+        "historia": "La tiraron en la ruta"
     },
     {
         "id": 2,
-        "nombre": "Michi",
-        "especie": "gato",
-        "estado": "en_refugio"
+        "nombre": "Mimu",
+        "especie": "Gato",
+        "edad_aproximada": 1,
+        "fecha_ingreso": "2026-06-11",
+        "estado": "adoptado",
+        "historia": "nacio en el refugio"
     },
     {
         "id": 3,
-        "nombre": "Mona",
+        "nombre": "Cala",
         "especie": "perro",
-        "estado": "en_refugio"
+        "edad_aproximada": 4,
+        "fecha_ingreso": "2026-06-11",
+        "estado": "adoptado",
+        "historia": "la dejo una señora en el refugio"
+    },
+    {
+        "id": 4,
+        "nombre": "Cookie",
+        "especie": "perro",
+        "edad_aproximada": 4,
+        "fecha_ingreso": "2026-06-11",
+        "estado": "en_refugio",
+        "historia": "la dejo una señora en el refugio"
     }
 ]
