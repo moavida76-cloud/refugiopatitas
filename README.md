@@ -36,7 +36,7 @@ Follow these instructions to get a local copy up and running on your machine.
 
 1. **Clone the Repository:**
    ```bash
-   git clone [https://github.com/your-username/refugio-patitas.git](https://github.com/moavida76-cloud/refugio-patitas.git)
+   git clone [https://github.com/your-username/refugio-patitas.git](https://github.com/moavida76-cloud/refugiopatitas.git)
    cd refugio-patitas
    pip install -r requirements.txt
    python main.py
@@ -71,4 +71,4 @@ Contributions are welcome! If you'd like to improve the app or report a bug:
 Distributed under the MIT License. See LICENSE for more information.
 
 ##✉️ Contact
-Project Link: https://github.com/moavida76-cloud/refugio-patitas
+Project Link: https://github.com/moavida76-cloud/refugiopatitas
