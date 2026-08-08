@@ -36,7 +36,7 @@ Follow these instructions to get a local copy up and running on your machine.
 
 1. **Clone the Repository:**
    ```bash
-   git clone [https://github.com/your-username/refugio-patitas.git](https://github.com/your-username/refugio-patitas.git)
+   git clone [https://github.com/your-username/refugio-patitas.git](https://github.com/moavida76-cloud/refugio-patitas.git)
    cd refugio-patitas
    pip install -r requirements.txt
    python main.py
